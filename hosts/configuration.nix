@@ -14,7 +14,6 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware/asus/hardware-configuration.nix
-    ./modules/boot.nix
     ./modules/networking.nix
     ./modules/localization.nix
     ./users/juan.nix
@@ -22,7 +21,7 @@
     ./modules/services.nix
     ./modules/ui.nix
     ./modules/hyprland.nix
-    ./modules/common
+    ./modules/common # fonts and boot
   ];
 
   # This value determines the NixOS release from which the default
