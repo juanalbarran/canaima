@@ -1,5 +1,4 @@
 # hosts/modules/users.nix
-{ pkgs, ... }:
 {
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.juan = {
@@ -9,6 +8,6 @@
       "networkmanager"
       "wheel"
     ];
-    packages = with pkgs; [ ];
   };
+  home-manager.users.juan = import ./../../home/users/juan;
 }
