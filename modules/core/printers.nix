@@ -24,9 +24,12 @@
   flake.modules.homeManager.shell = {
     config,
     lib,
+    pkgs,
     ...
   }: {
-    programs.sarisarinama.menus.services = lib.mkIf config.hostspec.isNixOS [
+    # Off NixOS the distro runs CUPS, Home Manager only brings the "Print Settings" GUI, which talks to that CUPS
+    home.packages = lib.mkIf (!config.hostspec.isNixOS) [pkgs.system-config-printer];
+    programs.sarisarinama.menus.services = [
       {
         icon = "󰐪 ";
         label = "Printers";
